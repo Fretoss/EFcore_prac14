@@ -1,0 +1,197 @@
+﻿<Page x:Class="EFCorePract.Pages.UsersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:EFCorePract.Pages"
+      xmlns:validators="clr-namespace:EFCorePract.Validators"
+      xmlns:service="clr-namespace:EFCorePract.Service"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Редактирование пользователя"
+      Background="#F5F5F5">
+
+    <Page.Resources>
+        <service:RoleService x:Key="rService"/>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,5,0,2"/>
+        </Style>
+        <Style x:Key="FieldTextBox" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="SaveButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
+        </Style>
+        <Style x:Key="BackButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        </Style>
+        <Style x:Key="RoleComboBox" TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="5,2"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style x:Key="DateTimePicker" TargetType="DatePicker">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0" Content="Логин:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldTextBox}">
+                <TextBox.Text>
+                    <Binding Path="Login" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                            <validators:LoginCheck/>
+                            <validators:CheckLoginTwice/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="1" Grid.Column="0" Content="Имя:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource FieldTextBox}">
+                <TextBox.Text>
+                    <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="2" Grid.Column="0" Content="Email:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldTextBox}">
+                <TextBox.Text>
+                    <Binding Path="Email" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                            <validators:CheckEmail/>
+                            <validators:CheckEmailTwice/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="3" Grid.Column="0" Content="Пароль:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource FieldTextBox}">
+                <TextBox.Text>
+                    <Binding Path="Password" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                            <validators:CheckPassword/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="4" Grid.Column="0" Content="Дата создания:" Style="{StaticResource FieldLabel}"/>
+            <DatePicker Grid.Row="4" Grid.Column="1" Style="{StaticResource DateTimePicker}">
+                <DatePicker.SelectedDate>
+                    <Binding Path="CreatedAt" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:CheckDate/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+
+            <Label Grid.Row="5" Grid.Column="0" Content="Ссылка на изображение:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource FieldTextBox}">
+                <TextBox.Text>
+                    <Binding Path="UserProfile.AvatarUrl" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="6" Grid.Column="0" Content="Номер телефона:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource FieldTextBox}">
+                <TextBox.Text>
+                    <Binding Path="UserProfile.Phone" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="7" Grid.Column="0" Content="Дата рождения:" Style="{StaticResource FieldLabel}"/>
+            <DatePicker Grid.Row="7" Grid.Column="1" Style="{StaticResource DateTimePicker}">
+                <DatePicker.SelectedDate>
+                    <Binding Path="UserProfile.Birthday" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:CheckDate/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+
+            <Label Grid.Row="8" Grid.Column="0" Content="Биография:" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource FieldTextBox}" Height="80" AcceptsReturn="True" TextWrapping="Wrap">
+                <TextBox.Text>
+                    <Binding Path="UserProfile.Bio" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:EmptyText/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Grid.Row="9" Grid.Column="0" Content="Роль:" Style="{StaticResource FieldLabel}"/>
+            <ComboBox Grid.Row="9" Grid.Column="1"
+                      Style="{StaticResource RoleComboBox}"
+                      ItemsSource="{Binding Source={StaticResource rService}, Path=Roles}"
+                      DisplayMemberPath="Title"
+                      SelectedItem="{Binding Role}"/>
+
+            <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Style="{StaticResource SaveButton}" Content="Сохранить" Click="SaveUser"/>
+                <Button Style="{StaticResource BackButton}" Content="Назад" Click="GoBack"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>
